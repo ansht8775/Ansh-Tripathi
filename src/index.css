@@ -1,0 +1,196 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Modern Portfolio Design System - Dark theme with cyan accents */
+
+@layer base {
+  :root {
+    /* Dark Portfolio Theme */
+    --background: 215 28% 7%;
+    --foreground: 213 31% 91%;
+
+    --card: 215 25% 10%;
+    --card-foreground: 213 31% 91%;
+
+    --popover: 215 25% 10%;
+    --popover-foreground: 213 31% 91%;
+
+    --primary: 189 100% 56%;
+    --primary-foreground: 215 28% 7%;
+
+    --secondary: 215 25% 15%;
+    --secondary-foreground: 213 31% 91%;
+
+    --muted: 215 25% 15%;
+    --muted-foreground: 213 20% 65%;
+
+    --accent: 189 100% 56%;
+    --accent-foreground: 215 28% 7%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 213 31% 91%;
+
+    --border: 215 25% 20%;
+    --input: 215 25% 15%;
+    --ring: 189 100% 56%;
+
+    --radius: 1rem;
+
+    /* Custom Portfolio Colors */
+    --gradient-primary: linear-gradient(135deg, hsl(215, 28%, 7%), hsl(215, 25%, 10%));
+    --gradient-accent: linear-gradient(135deg, hsl(189, 100%, 56%), hsl(270, 100%, 70%));
+    --gradient-card: linear-gradient(135deg, hsl(215, 25%, 10%), hsl(215, 25%, 12%));
+    
+    /* Glow Effects */
+    --glow-primary: 0 0 20px hsl(189, 100%, 56%, 0.3);
+    --glow-card: 0 0 30px hsl(189, 100%, 56%, 0.1);
+    
+    /* Typography */
+    --font-display: 'Inter', system-ui, sans-serif;
+    
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-spring: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  /* Light mode (if needed for future use) */
+  .light {
+    --background: 0 0% 100%;
+    --foreground: 215 28% 17%;
+    --card: 0 0% 100%;
+    --card-foreground: 215 28% 17%;
+    --primary: 189 100% 45%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 215 28% 17%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 189 100% 45%;
+    --accent-foreground: 0 0% 100%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 189 100% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-display;
+    background: var(--gradient-primary);
+    min-height: 100vh;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* Hero styles with particle background */
+  .hero-gradient {
+    background: hsl(var(--background));
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .hero-gradient::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+      radial-gradient(2px 2px at 20px 30px, hsl(var(--primary)), transparent),
+      radial-gradient(2px 2px at 40px 70px, hsl(var(--primary) / 0.8), transparent),
+      radial-gradient(1px 1px at 90px 40px, hsl(var(--primary) / 0.6), transparent),
+      radial-gradient(1px 1px at 130px 80px, hsl(var(--primary)), transparent),
+      radial-gradient(2px 2px at 160px 30px, hsl(var(--primary) / 0.7), transparent),
+      radial-gradient(1px 1px at 200px 90px, hsl(var(--primary) / 0.9), transparent),
+      radial-gradient(2px 2px at 240px 20px, hsl(var(--primary) / 0.8), transparent),
+      radial-gradient(1px 1px at 280px 60px, hsl(var(--primary)), transparent),
+      radial-gradient(1px 1px at 320px 100px, hsl(var(--primary) / 0.6), transparent),
+      radial-gradient(2px 2px at 360px 40px, hsl(var(--primary) / 0.9), transparent),
+      radial-gradient(1px 1px at 400px 80px, hsl(var(--primary) / 0.7), transparent),
+      radial-gradient(2px 2px at 440px 25px, hsl(var(--primary)), transparent),
+      radial-gradient(1px 1px at 480px 70px, hsl(var(--primary) / 0.8), transparent),
+      radial-gradient(2px 2px at 520px 50px, hsl(var(--primary) / 0.6), transparent),
+      radial-gradient(1px 1px at 560px 90px, hsl(var(--primary) / 0.9), transparent),
+      radial-gradient(1px 1px at 600px 35px, hsl(var(--primary) / 0.7), transparent),
+      radial-gradient(2px 2px at 640px 75px, hsl(var(--primary)), transparent),
+      radial-gradient(1px 1px at 680px 15px, hsl(var(--primary) / 0.8), transparent),
+      radial-gradient(1px 1px at 720px 55px, hsl(var(--primary) / 0.6), transparent),
+      radial-gradient(2px 2px at 760px 95px, hsl(var(--primary) / 0.9), transparent);
+    background-repeat: repeat;
+    background-size: 800px 120px;
+    animation: particleFloat 20s ease-in-out infinite;
+    pointer-events: none;
+  }
+  
+  .hero-gradient::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(ellipse at center, transparent 0%, hsl(var(--primary) / 0.05) 100%);
+    pointer-events: none;
+  }
+  
+  /* Card styles */
+  .portfolio-card {
+    background: var(--gradient-card);
+    border: 1px solid hsl(var(--border));
+    box-shadow: var(--glow-card);
+    transition: var(--transition-smooth);
+  }
+  
+  .portfolio-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--glow-primary);
+  }
+  
+  /* Glow effects */
+  .glow-primary {
+    box-shadow: var(--glow-primary);
+  }
+  
+  .glow-text {
+    text-shadow: 0 0 20px hsl(var(--primary), 0.5);
+  }
+  
+  /* Skill badges */
+  .skill-badge {
+    background: var(--gradient-card);
+    border: 1px solid hsl(var(--primary), 0.3);
+    transition: var(--transition-spring);
+  }
+  
+  .skill-badge:hover {
+    border-color: hsl(var(--primary));
+    box-shadow: var(--glow-primary);
+    transform: scale(1.05);
+  }
+}
